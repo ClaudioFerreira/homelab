@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  example:
+    image: hello-world
+    container_name: example
+    restart: unless-stopped
+    networks:
+      - proxy
+      - internal
+    environment:
+      TZ: "America/Sao_Paulo"
+    volumes:
+      - ./data:/data
+
+networks:
+  proxy:
+    external: true
+  internal:
+    external: true

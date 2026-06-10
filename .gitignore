@@ -1,0 +1,39 @@
+# Ignorar arquivos de ambiente com senhas e chaves privadas
+.env
+*.env
+**/.env
+**/*.env
+
+# Ignorar dados persistentes e bases de dados locais dos serviços
+**/data/
+**/config/
+**/letsencrypt/
+storage/
+**/storage/
+
+# Ignorar pastas de sistema que devem ser mantidas locais
+backups/*
+!backups/.gitkeep
+logs/*
+!logs/.gitkeep
+volumes/*
+!volumes/.gitkeep
+configs/*
+!configs/.gitkeep
+
+# Evitar commitar dependências pesadas de extensões do code-server
+node_modules/
+**/node_modules/
+
+# Ignorar arquivos temporários, logs do sistema e backups manuais
+*.log
+*~
+*.bak
+*.bkp
+*.tmp
+**/*__bkp
+**/*.db
+**/*.sqlite
+
+# Permitir arquivos de configuração específicos que não contêm senhas
+!services/config/default.json

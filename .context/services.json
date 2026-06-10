@@ -1,0 +1,194 @@
+{
+  "homelab_root": "/home/cf/homelab",
+  "last_updated": "2026-06-10T10:20:00-03:00",
+  "services": [
+    {
+      "name": "Nginx Proxy Manager",
+      "compose_path": "services/nginx-proxy-manager/docker-compose.yml",
+      "container_name": "npm",
+      "image": "jc21/nginx-proxy-manager:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "80": "80",
+        "81": "81",
+        "443": "443"
+      },
+      "networks": ["proxy (external)"],
+      "volumes": [
+        "./data:/data",
+        "./letsencrypt:/etc/letsencrypt"
+      ],
+      "security_concerns": []
+    },
+    {
+      "name": "Homarr",
+      "compose_path": "services/docker-compose.yml",
+      "container_name": "homarr",
+      "image": "ghcr.io/ajnart/homarr:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "7575": "7575"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "./config:/app/data/configs",
+        "/var/run/docker.sock:/var/run/docker.sock"
+      ],
+      "security_concerns": ["Exposes host docker.sock without proxy/isolation"]
+    },
+    {
+      "name": "Heimdall",
+      "compose_path": "services/heimdall/docker-compose.yml",
+      "container_name": "heimdall",
+      "image": "lscr.io/linuxserver/heimdall:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "8085": "80",
+        "8743": "443"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "./config:/config"
+      ],
+      "security_concerns": []
+    },
+    {
+      "name": "Uptime Kuma",
+      "compose_path": "services/uptime-kuma/docker-compose.yml",
+      "container_name": "uptime-kuma",
+      "image": "louislam/uptime-kuma:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "3001": "3001"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "./data:/app/data"
+      ],
+      "security_concerns": []
+    },
+    {
+      "name": "Netdata",
+      "compose_path": "services/netdata/docker-compose.yml",
+      "container_name": "netdata",
+      "image": "netdata/netdata:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "19999": "19999"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "netdata_config:/etc/netdata",
+        "netdata_lib:/var/lib/netdata",
+        "netdata_cache:/var/cache/netdata",
+        "/etc/passwd:/host/etc/passwd:ro",
+        "/etc/group:/host/etc/group:ro",
+        "/proc:/host/proc:ro",
+        "/sys:/host/sys:ro",
+        "/etc/os-release:/host/etc/os-release:ro",
+        "/var/run/docker.sock:/var/run/docker.sock:ro"
+      ],
+      "security_concerns": ["Runs with high privileges (SYS_PTRACE, apparmor=unconfined)"]
+    },
+    {
+      "name": "MinIO",
+      "compose_path": "services/minio/docker-compose.yml",
+      "container_name": "minio",
+      "image": "minio/minio:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "9002": "9000",
+        "9003": "9001"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "~/homelab/storage/minio:/data"
+      ],
+      "security_concerns": ["Default credentials (admin / admin12345) are used"]
+    },
+    {
+      "name": "Nextcloud",
+      "compose_path": "services/nextcloud/docker-compose.yml",
+      "container_name": "nextcloud-app-1, nextcloud-db-1",
+      "image": "nextcloud:latest, mariadb:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "8080": "80"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "db:/var/lib/mysql",
+        "nextcloud:/var/www/html"
+      ],
+      "security_concerns": ["Placeholder database password 'senha-forte' is used"]
+    },
+    {
+      "name": "N8N Automation Stack",
+      "compose_path": "services/n8n/docker-compose.yml",
+      "container_name": "n8n, evolution-api, postgres, redis",
+      "image": "n8nio/n8n:latest, atendai/evolution-api:latest, postgres:14, redis:7",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "8081": "8080",
+        "5678": "5678"
+      },
+      "networks": ["automations (n8n_automations)"],
+      "volumes": [
+        "postgres_data:/var/lib/postgresql/data",
+        "./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql",
+        "evolution_data:/evolution/instances",
+        "evolution_store:/evolution/store",
+        "n8n_data:/home/node/.n8n"
+      ],
+      "security_concerns": ["Common/default DB passwords ('evolution') and API keys ('supersecretkey')"]
+    },
+    {
+      "name": "Code Server",
+      "compose_path": "services/code-server/docker-compose.yml",
+      "container_name": "code-server",
+      "image": "lscr.io/linuxserver/code-server:latest",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "8443": "8443"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "./config:/config",
+        "~/homelab:/workspace"
+      ],
+      "security_concerns": ["Weak default web password 'minhasenha123'"]
+    },
+    {
+      "name": "Watchtower",
+      "compose_path": "services/watchtower/docker-compose.yml",
+      "container_name": "watchtower",
+      "image": "containrrr/watchtower",
+      "status": "Failing (Restarting)",
+      "ports": {},
+      "networks": ["internal (external)"],
+      "volumes": [
+        "/var/run/docker.sock:/var/run/docker.sock"
+      ],
+      "security_concerns": ["Failing to start due to incompatible Docker Client/Daemon API version"]
+    },
+    {
+      "name": "Portainer & Agent",
+      "compose_path": "Manual (docker run)",
+      "container_name": "portainer, portainer_agent",
+      "image": "portainer/portainer-ce, portainer/agent",
+      "status": "Running (Up 2 days)",
+      "ports": {
+        "8000": "8000",
+        "9000": "9000",
+        "9001": "9001",
+        "9443": "9443"
+      },
+      "networks": ["default"],
+      "volumes": [
+        "portainer_data:/data",
+        "/var/run/docker.sock:/var/run/docker.sock"
+      ],
+      "security_concerns": []
+    }
+  ]
+}
