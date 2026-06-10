@@ -29,7 +29,7 @@ Este diretório contém o contexto estruturado do seu Homelab rodando no Ubuntu 
 | **Nextcloud** | `services/nextcloud` | `nextcloud:latest`, `mariadb:latest` | `8080` | `default` | Volumes nomeados (`db`, `nextcloud`) | **Ativo** |
 | **N8N Stack** | `services/n8n` | `n8n`, `evolution-api`, `postgres`, `redis` | `5678`, `8081` | `automations` | Volumes nomeados + `./init-db.sql` | **Ativo** |
 | **Code Server** | `services/code-server` | `lscr.io/linuxserver/code-server:latest` | `8443` | `default` | `./config`, `~/homelab` (workspace) | **Ativo** |
-| **Watchtower** | `services/watchtower` | `containrrr/watchtower` | Nenhuma | `internal` (external) | `/var/run/docker.sock` | **Erro (Loop de Restart)** |
+| **Watchtower** | `services/watchtower` | `containrrr/watchtower` | Nenhuma | `internal` (external) | `/var/run/docker.sock` | **Ativo** |
 | **Portainer & Agent** | Manual (`docker run`) | `portainer/portainer-ce`, `portainer/agent` | `8000`, `9000`, `9001`, `9443` | `default` | Volume `portainer_data` | **Ativo** |
 
 ---

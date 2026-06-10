@@ -8,3 +8,8 @@ Este arquivo registra todas as modificações, atualizações de infraestrutura 
 - Criação da pasta de contexto `.context` para quardar informações e estado atual do Homelab de forma persistente.
 - Arquivo `services.json` contendo a especificação em formato estruturado dos containers e caminhos.
 - Arquivo `README.md` detalhando a infraestrutura do Homelab, mapeamentos de portas e redes do Docker, e análise de melhorias de segurança.
+## [1.1.0] - 2026-06-10
+
+### Modificado
+- Corrigido loop de restart do Watchtower: adicionada a variável de ambiente `DOCKER_API_VERSION=1.40` no arquivo `services/watchtower/docker-compose.yml` para compatibilidade com o Docker Daemon do host.
+- Atualizado o status do Watchtower para "Ativo" no `services.json` e no `README.md` de contexto.

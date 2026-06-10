@@ -163,13 +163,13 @@
       "compose_path": "services/watchtower/docker-compose.yml",
       "container_name": "watchtower",
       "image": "containrrr/watchtower",
-      "status": "Failing (Restarting)",
+      "status": "Running",
       "ports": {},
       "networks": ["internal (external)"],
       "volumes": [
         "/var/run/docker.sock:/var/run/docker.sock"
       ],
-      "security_concerns": ["Failing to start due to incompatible Docker Client/Daemon API version"]
+      "security_concerns": []
     },
     {
       "name": "Portainer & Agent",

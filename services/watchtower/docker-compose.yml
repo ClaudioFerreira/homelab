@@ -12,6 +12,7 @@ services:
       - WATCHTOWER_CLEANUP=true
       - WATCHTOWER_REMOVE_VOLUMES=false
       - WATCHTOWER_POLL_INTERVAL=1800 # verifica a cada 30 min
+      - DOCKER_API_VERSION=1.40
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 
