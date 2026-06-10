@@ -13,3 +13,4 @@ Este arquivo registra todas as modificações, atualizações de infraestrutura 
 ### Modificado
 - Corrigido loop de restart do Watchtower: adicionada a variável de ambiente `DOCKER_API_VERSION=1.40` no arquivo `services/watchtower/docker-compose.yml` para compatibilidade com o Docker Daemon do host.
 - Atualizado o status do Watchtower para "Ativo" no `services.json` e no `README.md` de contexto.
+- Organizado o dashboard Homarr: movido o `docker-compose.yml` e a pasta de configuração `config` para a subpasta dedicada `services/homarr/`. Atualizados os scripts `setup.sh`, `backup.sh` e a documentação de contexto.

@@ -21,7 +21,7 @@ Este diretório contém o contexto estruturado do seu Homelab rodando no Ubuntu 
 | Serviço | Diretório Docker Compose | Imagem | Portas Expostas | Rede Docker | Volumes / Persistência | Status Atual |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Nginx Proxy Manager** | `services/nginx-proxy-manager` | `jc21/nginx-proxy-manager:latest` | `80`, `81`, `443` | `proxy` (external) | `./data`, `./letsencrypt` | **Ativo** |
-| **Homarr** | `services` | `ghcr.io/ajnart/homarr:latest` | `7575` | `default` | `./config`, `/var/run/docker.sock` | **Ativo** |
+| **Homarr** | `services/homarr` | `ghcr.io/ajnart/homarr:latest` | `7575` | `default` | `./config`, `/var/run/docker.sock` | **Ativo** |
 | **Heimdall** | `services/heimdall` | `lscr.io/linuxserver/heimdall:latest` | `8085`, `8743` | `default` | `./config` | **Ativo** |
 | **Uptime Kuma** | `services/uptime-kuma` | `louislam/uptime-kuma:latest` | `3001` | `default` | `./data` | **Ativo** |
 | **Netdata** | `services/netdata` | `netdata/netdata:latest` | `19999` | `default` | Volumes nomeados + mapeamento host em `/host` | **Ativo** |

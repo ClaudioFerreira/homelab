@@ -60,7 +60,7 @@ declare -A LOCAL_DIRS=(
     ["uptime-kuma"]="$HOMELAB_DIR/services/uptime-kuma/data"
     ["heimdall"]="$HOMELAB_DIR/services/heimdall/config"
     ["code-server"]="$HOMELAB_DIR/services/code-server/config"
-    ["homarr"]="$HOMELAB_DIR/services/config"
+    ["homarr"]="$HOMELAB_DIR/services/homarr/config"
 )
 
 for name in "${!LOCAL_DIRS[@]}"; do

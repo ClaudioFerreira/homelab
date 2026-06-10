@@ -25,7 +25,7 @@ SERVICES=(
     "services/n8n"
     "services/code-server"
     "services/heimdall"
-    "services" # Homarr (docker-compose na raiz de services)
+    "services/homarr"
 )
 
 log_info() {

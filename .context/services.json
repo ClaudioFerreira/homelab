@@ -22,7 +22,7 @@
     },
     {
       "name": "Homarr",
-      "compose_path": "services/docker-compose.yml",
+      "compose_path": "services/homarr/docker-compose.yml",
       "container_name": "homarr",
       "image": "ghcr.io/ajnart/homarr:latest",
       "status": "Running (Up 2 days)",
