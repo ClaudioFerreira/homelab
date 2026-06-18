@@ -104,7 +104,7 @@
       "volumes": [
         "~/homelab/storage/minio:/data"
       ],
-      "security_concerns": ["Default credentials (admin / admin12345) are used"]
+      "security_concerns": ["Credentials parameterized via local .env file (needs secure passwords)"]
     },
     {
       "name": "Nextcloud",
@@ -120,7 +120,7 @@
         "db:/var/lib/mysql",
         "nextcloud:/var/www/html"
       ],
-      "security_concerns": ["Placeholder database password 'senha-forte' is used"]
+      "security_concerns": ["Credentials parameterized via local .env file (needs secure passwords)"]
     },
     {
       "name": "N8N Automation Stack",
@@ -140,7 +140,7 @@
         "evolution_store:/evolution/store",
         "n8n_data:/home/node/.n8n"
       ],
-      "security_concerns": ["Common/default DB passwords ('evolution') and API keys ('supersecretkey')"]
+      "security_concerns": ["Credentials parameterized via local .env file (needs secure passwords)"]
     },
     {
       "name": "Code Server",
@@ -156,7 +156,7 @@
         "./config:/config",
         "~/homelab:/workspace"
       ],
-      "security_concerns": ["Weak default web password 'minhasenha123'"]
+      "security_concerns": ["Credentials parameterized via local .env file (needs secure passwords)"]
     },
     {
       "name": "Watchtower",

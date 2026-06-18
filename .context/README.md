@@ -36,11 +36,10 @@ Este diretório contém o contexto estruturado do seu Homelab rodando no Ubuntu 
 
 ## 🛡️ Análise de Segurança & Credenciais (Pontos de Atenção)
 
-Vários arquivos de Docker Compose contêm senhas padrão ou fracas que podem ser melhoradas caso o homelab esteja exposto à rede local/internet:
-1.  **MinIO**: `MINIO_ROOT_USER=admin` e `MINIO_ROOT_PASSWORD=admin12345` (Simples e insegura).
-2.  **Nextcloud**: `MYSQL_ROOT_PASSWORD=senha-forte` e `MYSQL_PASSWORD=senha-forte` (Português para "strong password", possivelmente temporária/insegura).
-3.  **Code Server**: `PASSWORD=minhasenha123` (Senha padrão visível e fraca).
-4.  **N8N**: `N8N_BASIC_AUTH_PASSWORD=strongpass`, `AUTHENTICATION_API_KEY=supersecretkey` e banco PostgreSQL usa credenciais `evolution/evolution`.
+Todas as credenciais sensíveis (do MinIO, Nextcloud, Code Server e N8N) foram extraídas para arquivos `.env` locais que são ignorados pelo Git. Modelos `.env.example` foram adicionados em cada pasta de serviço correspondente. 
+
+> [!IMPORTANT]
+> Recomenda-se alterar as senhas padrão nos arquivos `.env` locais (que não são versionados) para senhas exclusivas e robustas antes de expor os serviços à rede externa.
 
 ---
 
