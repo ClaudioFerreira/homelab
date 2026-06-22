@@ -12,3 +12,9 @@ services:
       - 8085:80
       - 8743:443
     restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

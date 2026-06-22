@@ -14,3 +14,9 @@ services:
     volumes:
       - ~/homelab/storage/minio:/data
     command: server /data --console-address ":9001"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -21,14 +21,14 @@ Este diretório contém o contexto estruturado do seu Homelab rodando no Ubuntu 
 | Serviço | Diretório Docker Compose | Imagem | Portas Expostas | Rede Docker | Volumes / Persistência | Status Atual |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Nginx Proxy Manager** | `services/nginx-proxy-manager` | `jc21/nginx-proxy-manager:latest` | `80`, `81`, `443` | `proxy` (external) | `./data`, `./letsencrypt` | **Ativo** |
-| **Homarr** | `services/homarr` | `ghcr.io/ajnart/homarr:latest` | `7575` | `default` | `./config`, `/var/run/docker.sock` | **Ativo** |
-| **Heimdall** | `services/heimdall` | `lscr.io/linuxserver/heimdall:latest` | `8085`, `8743` | `default` | `./config` | **Ativo** |
-| **Uptime Kuma** | `services/uptime-kuma` | `louislam/uptime-kuma:latest` | `3001` | `default` | `./data` | **Ativo** |
+| **Homarr** | `services/homarr` | `ghcr.io/ajnart/homarr:latest` | `7575` | `proxy` | `./config`, `/var/run/docker.sock` | **Ativo** |
+| **Heimdall** | `services/heimdall` | `lscr.io/linuxserver/heimdall:latest` | `8085`, `8743` | `proxy` | `./config` | **Ativo** |
+| **Uptime Kuma** | `services/uptime-kuma` | `louislam/uptime-kuma:latest` | `3001` | `proxy` | `./data` | **Ativo** |
 | **Netdata** | `services/netdata` | `netdata/netdata:latest` | `19999` | `default` | Volumes nomeados + mapeamento host em `/host` | **Ativo** |
-| **MinIO** | `services/minio` | `minio/minio:latest` | `9002`, `9003` | `default` | `~/homelab/storage/minio` | **Ativo** |
-| **Nextcloud** | `services/nextcloud` | `nextcloud:latest`, `mariadb:latest` | `8080` | `default` | Volumes nomeados (`db`, `nextcloud`) | **Ativo** |
-| **N8N Stack** | `services/n8n` | `n8n`, `evolution-api`, `postgres`, `redis` | `5678`, `8081` | `automations` | Volumes nomeados + `./init-db.sql` | **Ativo** |
-| **Code Server** | `services/code-server` | `lscr.io/linuxserver/code-server:latest` | `8443` | `default` | `./config`, `~/homelab` (workspace) | **Ativo** |
+| **MinIO** | `services/minio` | `minio/minio:latest` | `9002`, `9003` | `proxy` | `~/homelab/storage/minio` | **Ativo** |
+| **Nextcloud** | `services/nextcloud` | `nextcloud:latest`, `mariadb:latest` | `8080` | `proxy, default` | Volumes nomeados (`db`, `nextcloud`) | **Ativo** |
+| **N8N Stack** | `services/n8n` | `n8n`, `evolution-api`, `postgres`, `redis` | `5678`, `8081` | `automations, proxy` | Volumes nomeados + `./init-db.sql` | **Ativo** |
+| **Code Server** | `services/code-server` | `lscr.io/linuxserver/code-server:latest` | `8443` | `proxy` | `./config`, `~/homelab` (workspace) | **Ativo** |
 | **Watchtower** | `services/watchtower` | `containrrr/watchtower` | Nenhuma | `internal` (external) | `/var/run/docker.sock` | **Ativo** |
 | **Portainer & Agent** | Manual (`docker run`) | `portainer/portainer-ce`, `portainer/agent` | `8000`, `9000`, `9001`, `9443` | `default` | Volume `portainer_data` | **Ativo** |
 

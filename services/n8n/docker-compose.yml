@@ -105,6 +105,7 @@ services:
     restart: unless-stopped
     networks:
       - automations
+      - proxy
 
   n8n:
     image: n8nio/n8n:latest
@@ -137,10 +138,13 @@ services:
     restart: unless-stopped
     networks:
       - automations
+      - proxy
 
 networks:
   automations:
     driver: bridge
+  proxy:
+    external: true
 
 volumes:
   postgres_data:

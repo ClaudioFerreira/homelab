@@ -29,7 +29,7 @@
       "ports": {
         "7575": "7575"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)"],
       "volumes": [
         "./config:/app/data/configs",
         "/var/run/docker.sock:/var/run/docker.sock"
@@ -46,7 +46,7 @@
         "8085": "80",
         "8743": "443"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)"],
       "volumes": [
         "./config:/config"
       ],
@@ -61,7 +61,7 @@
       "ports": {
         "3001": "3001"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)"],
       "volumes": [
         "./data:/app/data"
       ],
@@ -100,7 +100,7 @@
         "9002": "9000",
         "9003": "9001"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)"],
       "volumes": [
         "~/homelab/storage/minio:/data"
       ],
@@ -115,7 +115,7 @@
       "ports": {
         "8080": "80"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)", "default"],
       "volumes": [
         "db:/var/lib/mysql",
         "nextcloud:/var/www/html"
@@ -132,7 +132,7 @@
         "8081": "8080",
         "5678": "5678"
       },
-      "networks": ["automations (n8n_automations)"],
+      "networks": ["automations (n8n_automations)", "proxy (external)"],
       "volumes": [
         "postgres_data:/var/lib/postgresql/data",
         "./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql",
@@ -151,7 +151,7 @@
       "ports": {
         "8443": "8443"
       },
-      "networks": ["default"],
+      "networks": ["proxy (external)"],
       "volumes": [
         "./config:/config",
         "~/homelab:/workspace"
